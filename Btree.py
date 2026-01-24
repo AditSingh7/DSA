@@ -79,7 +79,6 @@ class BTree:
 
         self._delete(self.root, key)
 
-        # If root becomes empty, reduce height
         if len(self.root.keys) == 0 and not self.root.leaf:
             self.root = self.root.children[0]
 
@@ -90,15 +89,12 @@ class BTree:
         while i < len(node.keys) and key > node.keys[i]:
             i += 1
 
-        # CASE 1: key found in this node
         if i < len(node.keys) and node.keys[i] == key:
 
-            # Case 1a: node is leaf
             if node.leaf:
                 node.keys.pop(i)
                 return
 
-            # Case 1b: internal node
             if len(node.children[i].keys) >= t:
                 pred = node.children[i]
                 while not pred.leaf:
